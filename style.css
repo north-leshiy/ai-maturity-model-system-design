@@ -1,0 +1,446 @@
+@import url("./fonts/fonts.css");
+
+/* ==========================================================================
+   ТЕМА. Референс — Figma «System Design Интенсив».
+   Фон #181818 + сетка оранжевых «плюсиков» + тёплое свечение снизу.
+   Контент лежит на стеклянной панели, которая обходит заголовок.
+   Заголовки — Unbounded, основной текст — Inter.
+   ========================================================================== */
+
+.shower {
+	--slide-ratio: calc(16 / 9);
+
+	/* база */
+	--color-bg: #181818;
+	--color-accent: #ee8351;
+	--color-accent-soft: rgba(238, 131, 81, 0.16);
+	--color-text: #f1f1f1;
+	--color-text-dim: rgba(241, 241, 241, 0.62);
+
+	/* стекло */
+	--glass-fill: rgba(255, 255, 255, 0.045);
+	--glass-line: rgba(255, 255, 255, 0.14);
+	--glass-blur: 22px;
+
+	/* смысловые цвета, перекрашенные под тёмный фон */
+	--color-blue: #6fa8dc;
+	--color-blue-lighter: #9cc3e8;
+	--color-purple: #a97bff;
+	--color-red: #ff6b6b;
+	--color-yellow: #fafaa2;
+	--color-grey: rgba(241, 241, 241, 0.55);
+
+	--color-fill: rgba(255, 255, 255, 0.06);
+	--color-line: rgba(255, 255, 255, 0.14);
+
+	color: var(--color-text);
+	font: 22px/1.6 'Inter', 'Helvetica Neue', Arial, sans-serif;
+	background: #0e0e0e;
+}
+
+.shower h1,
+.shower h2,
+.shower h3,
+.shower .caption h1 {
+	font-family: 'Unbounded', 'Inter', Arial, sans-serif;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+/* заголовок живёт в вырезе панели: 660 × 158 минус паддинги слайда */
+.shower h2 {
+	font-size: 27px;
+	line-height: 1.2;
+	color: var(--color-text);
+	max-width: 528px;
+	min-height: 74px;
+	margin: 0 0 26px;
+}
+
+.shower h2.shout {
+	font-size: 42px;
+	line-height: 1.2;
+	max-width: none;
+	min-height: 0;
+}
+
+.shower h2.shout.left {
+	text-align: left;
+	margin-left: 20px;
+}
+
+.fs50 { font-size: 50px !important; }
+.fs60 { font-size: 60px !important; }
+.fs70 { font-size: 70px !important; }
+.fs80 { font-size: 80px !important; }
+
+b, strong { font-weight: 600; }
+
+/* ==========================================================================
+   ФОН СЛАЙДА
+   ========================================================================== */
+
+.slide {
+	padding: 50px;
+	color: var(--color-text);
+	background-color: var(--color-bg);
+	/* подложка из Figma: фон, узор, свечение и стеклянная панель — всё сразу.
+	   SVG 1928×1088 при слайде 1920×1080, поэтому масштаб и сдвиг на поля тени. */
+	background-image: url("./pictures/909-full.svg");
+	background-repeat: no-repeat;
+	background-size: 1028.27px 580.27px;
+	background-position: -2.13px -2.13px;
+}
+
+/* есть заголовок — подложка с вырезом под него */
+.slide:has(> h2) {
+	background-image: url("./pictures/909.svg");
+}
+
+/* слайды с полноэкранной картинкой — без узора */
+.slide.darc,
+.slide.cover-slide {
+	background-image: none;
+	background-color: #000000;
+}
+
+.slide a { color: var(--color-accent); }
+
+.vatb { vertical-align: text-bottom; }
+
+/* Пагинация */
+.slide::after {
+	background: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: rgba(241, 241, 241, 0.38);
+	right: 25px;
+	left: auto;
+	top: 25px;
+	bottom: auto;
+	font-family: 'Unbounded', 'Inter', sans-serif;
+	font-size: 15px;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+	line-height: 1;
+}
+
+/* ==========================================================================
+   ПАНЕЛИ рисует сама подложка 909*.svg — собственных слоёв не нужно.
+   Титул, финал, секции и полноэкранные фото идут без подложки.
+   ========================================================================== */
+
+.slide.slide-first,
+.slide.slide-final,
+.slide.section {
+	background-image:
+		radial-gradient(78% 46% at 50% 108%,
+			rgba(238, 131, 81, 0.50) 0%,
+			rgba(238, 131, 81, 0.16) 42%,
+			rgba(238, 131, 81, 0) 72%),
+		url("./pictures/bg-plus.svg");
+	background-repeat: no-repeat, repeat;
+	background-position: center bottom, 13px 13px;
+	background-size: 100% 100%, 26px 26px;
+}
+
+/* .light остался в разметке от прежней светлой темы */
+.slide.light {
+	background-color: var(--color-bg);
+}
+
+.progress::before {
+	background-color: var(--color-accent);
+}
+
+.clear .logo {
+	display: none;
+}
+
+/* режим списка */
+.shower.list {
+	background: #0e0e0e;
+}
+
+.shower.list .caption h1 {
+	color: var(--color-text);
+}
+
+.shower.list .slide {
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+/* ==========================================================================
+   СПИСКИ
+   ========================================================================== */
+
+.slide li::before {
+	position: relative;
+	width: 20px;
+	margin-right: 10px;
+	color: var(--color-accent);
+	opacity: 1;
+}
+
+.slide ul > li::before,
+.slide ul > li:lang(ru)::before {
+	content: '+';
+	font-weight: 600;
+}
+
+.slide ol > li::before {
+	color: var(--color-accent);
+}
+
+.clear-list li:before {
+	content: '' !important;
+	width: 0 !important;
+	margin-right: 0;
+}
+
+/* ==========================================================================
+   ТАБЛИЦЫ — не должны вылезать за скругления панели
+   ========================================================================== */
+
+/* ribbon растягивает таблицы за паддинги слайда — нам это ломает панель */
+.slide table {
+	margin-left: 0;
+	width: 100%;
+}
+
+.cost-table,
+.matrix-table,
+.prac-matrix {
+	border-radius: 14px;
+	overflow: hidden;
+}
+
+.slide th:first-child,
+.slide td:first-child {
+	padding-left: 12px;
+}
+
+.slide th:last-child,
+.slide td:last-child {
+	padding-right: 12px;
+}
+
+/* ==========================================================================
+   КАРТИНКИ — держим внутри панели
+   ========================================================================== */
+
+.slide p > img,
+.slide > img:not(.cover):not(.hero-logo) {
+	max-width: 100%;
+	max-height: 356px;
+	width: auto;
+	height: auto;
+	border-radius: 14px;
+}
+
+/* ==========================================================================
+   ТИТУЛЬНЫЙ СЛАЙД
+   ========================================================================== */
+
+.slide-first {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 50px 60px;
+}
+
+.hero-who {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	margin-bottom: 46px;
+}
+
+.hero-photo {
+	width: 118px;
+	height: 118px;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: 50% 50%;
+	flex: 0 0 auto;
+}
+
+.hero-id {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.hero-name {
+	font-family: 'Unbounded', 'Inter', sans-serif;
+	font-weight: 500;
+	font-size: 22px;
+	line-height: 1;
+	color: #ffffff;
+	background: var(--color-accent);
+	border-radius: 999px;
+	padding: 11px 24px;
+}
+
+.hero-role {
+	font-size: 20px;
+	line-height: 1.35;
+	color: var(--color-text-dim);
+}
+
+.slide-first .hero-title {
+	font-family: 'Unbounded', 'Inter', sans-serif;
+	font-weight: 600;
+	font-size: 62px;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: var(--color-text);
+	max-width: none;
+	min-height: 0;
+	margin: 0;
+}
+
+/* логотип мероприятия */
+.hero-logo {
+	position: absolute;
+	right: 50px;
+	bottom: 40px;
+	width: 196px;
+	height: auto;
+}
+
+/* ==========================================================================
+   СЛАЙД «КТО Я» — текст слева, портрет справа
+   ========================================================================== */
+
+.who-body {
+	display: flex;
+	align-items: flex-start;
+	gap: 36px;
+}
+
+.who-body ol {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	font-size: 19px;
+	line-height: 1.8;
+}
+
+.who-photo {
+	flex: 0 0 auto;
+	width: 226px;
+	height: 306px;
+	object-fit: cover;
+	object-position: 50% 20%;
+	border-radius: 20px;
+	margin-top: -104px;
+}
+
+/* ==========================================================================
+   ФИНАЛЬНЫЙ СЛАЙД
+   ========================================================================== */
+
+.slide-final {
+	display: flex;
+	align-items: center;
+	gap: 44px;
+	padding: 50px 60px;
+}
+
+.final-id {
+	flex: 1 1 auto;
+	min-width: 0;
+	background: var(--glass-fill);
+	border: 1px solid var(--glass-line);
+	border-radius: 26px;
+	backdrop-filter: blur(var(--glass-blur));
+	-webkit-backdrop-filter: blur(var(--glass-blur));
+	padding: 40px 44px;
+}
+
+.final-name {
+	font-family: 'Unbounded', 'Inter', sans-serif;
+	font-weight: 600;
+	font-size: 42px;
+	line-height: 1.15;
+	color: var(--color-text);
+	margin: 0 0 16px;
+}
+
+.final-role {
+	font-size: 24px;
+	line-height: 1.4;
+	color: var(--color-text-dim);
+	margin: 0;
+}
+
+.final-qr {
+	flex: 0 0 auto;
+	line-height: 0;
+}
+
+.final-qr img {
+	display: block;
+	width: 230px;
+	height: auto;
+}
+
+/* ==========================================================================
+   СЕКЦИОННЫЙ СЛАЙД — как «Поехали!»: заголовок слева, перчик справа
+   ========================================================================== */
+
+.slide.section {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 50px 320px 50px 60px;
+	background-image:
+		url("./pictures/pepper.png"),
+		radial-gradient(70% 60% at 50% 112%,
+			rgba(238, 131, 81, 0.62) 0%,
+			rgba(238, 131, 81, 0.20) 42%,
+			rgba(238, 131, 81, 0) 74%),
+		url("./pictures/bg-plus.svg");
+	background-repeat: no-repeat, no-repeat, repeat;
+	background-position: right 40px center, center bottom, 13px 13px;
+	background-size: auto 60%, 100% 100%, 26px 26px;
+}
+
+.section h2.shout {
+	position: absolute;
+	top: 50%;
+	left: 60px;
+	right: 248px;
+	width: auto;
+	transform: translateY(-50%);
+	text-align: center;
+	color: var(--color-text);
+	margin: 0;
+}
+
+/* ==========================================================================
+   ПЛАШКА УРОВНЕЙ — абсолютная, одно и то же место на всех слайдах.
+   Контенту таких слайдов резервируем место снизу, чтобы он не наезжал.
+   ========================================================================== */
+
+.lvl-plaque {
+	left: 50px !important;
+	right: auto;
+	top: auto;
+	bottom: 26px !important;
+}
+
+.slide:has(> .lvl-plaque) > ul,
+.slide:has(> .lvl-plaque) > ol,
+.slide:has(> .lvl-plaque) > p {
+	line-height: 1.8;
+}
+
+.slide:has(> .lvl-plaque) > *:last-child {
+	margin-bottom: 58px;
+}
