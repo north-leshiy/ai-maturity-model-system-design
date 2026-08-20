@@ -3,14 +3,15 @@
 	"files": [
 		"index.html",
 		"style.css",
-		"pictures/**"
+		"pictures/**",
+		"fonts/**"
 	],
 	"scripts": {
-		"serve": "../new/node_modules/.bin/shower serve",
-		"bundle": "../new/node_modules/.bin/shower bundle",
-		"archive": "../new/node_modules/.bin/shower archive",
-		"pages": "../new/node_modules/.bin/shower pages",
-		"pdf": "../new/node_modules/.bin/shower pdf"
+		"serve": "shower serve",
+		"bundle": "shower bundle",
+		"archive": "shower archive",
+		"pages": "shower pages",
+		"pdf": "shower pdf"
 	},
 	"dependencies": {
 		"@shower/core": "^3.5.1",
